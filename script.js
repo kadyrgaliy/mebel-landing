@@ -206,7 +206,30 @@ function renderAdvantages() {
     </div>
   `;
 }
-function renderCatalog() {}
+function renderCatalog() {
+  const modules = CATALOG_DATA.modules;
+  document.getElementById('catalog').innerHTML = `
+    <div class="container">
+      <h2 class="section-title">${t('cat_title')}</h2>
+      <div class="cat-grid">
+        ${modules.map(m => `
+          <div class="cat-card">
+            <div class="cat-icon">${m.icon}</div>
+            <div class="cat-info">
+              <h3 class="cat-name">${t(m.nameKey)}</h3>
+              <p class="cat-price">${t('cat_from')} ${m.price.toLocaleString()} ${t('cat_currency')}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="cat-download">
+        <a class="btn btn-outline" href="${CATALOG_DATA.catalogPdf}" target="_blank" download>
+          📄 ${t('cat_download')}
+        </a>
+      </div>
+    </div>
+  `;
+}
 function renderCalculator() {}
 function renderBooking() {}
 function renderContact() {}

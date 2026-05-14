@@ -158,3 +158,48 @@ section { padding: var(--section-py) 0; }
   flex-wrap: wrap;
 }
 .hero-actions .btn { padding: 14px 32px; font-size: 1rem; }
+
+/* ── Shared Section Styles ── */
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 48px;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--gold);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* ── Advantages ── */
+.advantages { background: var(--surface); }
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+.adv-card {
+  background: var(--bg);
+  border-radius: var(--radius-card);
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.adv-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.adv-icon { font-size: 2.2rem; margin-bottom: 16px; }
+.adv-card-title {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.adv-card-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }

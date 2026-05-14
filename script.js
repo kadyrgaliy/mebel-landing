@@ -49,6 +49,8 @@ const LANG = {
     months: ['Январь','Февраль','Март','Апрель','Май','Июнь',
              'Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
     days_short: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
+    calc_approx:    'примерная сумма',
+    calc_total_wa:  'итого',
   },
   kz: {
     nav_logo:      'Модульді асүйлер',
@@ -95,6 +97,8 @@ const LANG = {
     months: ['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым',
              'Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'],
     days_short: ['Дс','Сс','Ср','Бс','Жм','Сб','Жк'],
+    calc_approx:    'шамалас сомасы',
+    calc_total_wa:  'барлығы',
   }
 };
 
@@ -288,13 +292,14 @@ function calcSqm() {
   if (!areaEl) return;
   areaEl.textContent = `${t('calc_sqm_res')}: ${sqm} м²`;
   totalEl.textContent = `${t('calc_total')} ${min.toLocaleString()} – ${max.toLocaleString()} ${t('cat_currency')}`;
-  const msg = encodeURIComponent(`${t('calc_msg')} ~${sqm} м², примерная сумма: ${min.toLocaleString()} – ${max.toLocaleString()} ₸`);
+  const msg = encodeURIComponent(`${t('calc_msg')} ~${sqm} м², ${t('calc_approx')}: ${min.toLocaleString()} – ${max.toLocaleString()} ${t('cat_currency')}`);
   waBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
 }
 
 function renderModList() {
   const list = document.getElementById('mod-list');
   if (!list) return;
+  CATALOG_DATA.modules.forEach(m => { modQty[m.id] = 0; });
   list.innerHTML = CATALOG_DATA.modules.map(m => `
     <div class="mod-row">
       <span class="mod-row-icon">${m.icon}</span>
@@ -327,8 +332,16 @@ function calcMod() {
     .filter(m => (modQty[m.id] || 0) > 0)
     .map(m => `${t(m.nameKey)} x${modQty[m.id]}`)
     .join(', ');
-  const msg = encodeURIComponent(`${t('calc_msg')}: ${lines || '...'}, итого: ${total.toLocaleString()} ₸`);
-  waBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+  if (total === 0) {
+    waBtn.href = '#';
+    waBtn.style.opacity = '0.5';
+    waBtn.style.pointerEvents = 'none';
+  } else {
+    waBtn.style.opacity = '';
+    waBtn.style.pointerEvents = '';
+    const msg = encodeURIComponent(`${t('calc_msg')}: ${lines}, ${t('calc_total_wa')}: ${total.toLocaleString()} ${t('cat_currency')}`);
+    waBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+  }
 }
 
 function renderBooking() {}

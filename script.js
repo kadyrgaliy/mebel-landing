@@ -3,6 +3,140 @@
 const WA_NUMBER = '+77052242422';
 let currentLang = 'ru';
 
+const LANG = {
+  ru: {
+    nav_logo:      'Модульные кухни',
+    nav_order:     'Заказать',
+    hero_title:    'Модульные кухни\nпрямо с мастерской',
+    hero_sub:      'Готовые модули для самостоятельной сборки — выбирайте нужное',
+    hero_cta:      'Рассчитать стоимость',
+    hero_cta2:     'Смотреть каталог',
+    adv_title:     'Почему выбирают нас',
+    adv1_t:        'Прямо с мастерской',
+    adv1_d:        'Без посредников — заказ идёт напрямую от нас',
+    adv2_t:        'Готовые модули',
+    adv2_d:        'Не нужно ждать индивидуального изготовления',
+    adv3_t:        'На ваш выбор',
+    adv3_d:        'Собираете именно ту комплектацию, которая нужна',
+    adv4_t:        'Быстро и надёжно',
+    adv4_d:        'Уточните сроки у менеджера — ответим в течение часа',
+    cat_title:     'Каталог',
+    cat_download:  'Скачать каталог (PDF)',
+    cat_from:      'от',
+    cat_currency:  '₸',
+    calc_title:    'Калькулятор стоимости',
+    calc_tab_sqm:  'По площади (м²)',
+    calc_tab_mod:  'По модулям',
+    calc_w:        'Ширина кухни (м)',
+    calc_d:        'Глубина (м)',
+    calc_sqm_res:  'Площадь',
+    calc_total:    'Итого: от',
+    calc_cta:      'Узнать точную цену в WhatsApp',
+    calc_msg:      'Здравствуйте! Хочу узнать стоимость кухни',
+    book_title:    'Записаться',
+    book_cons:     'Консультация',
+    book_install:  'Монтаж',
+    book_name:     'Ваше имя',
+    book_phone:    'Номер телефона',
+    book_submit:   'Отправить в WhatsApp',
+    book_msg_cons: 'Хочу записаться на консультацию',
+    book_msg_inst: 'Хочу записаться на монтаж',
+    contact_title: 'Связаться с нами',
+    contact_sub:   'Ответим в течение часа',
+    contact_wa:    'Написать в WhatsApp',
+    contact_ig:    'Instagram',
+    footer_copy:   '© 2026 Модульные кухни. Все права защищены.',
+    months: ['Январь','Февраль','Март','Апрель','Май','Июнь',
+             'Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
+    days_short: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
+  },
+  kz: {
+    nav_logo:      'Модульді асүйлер',
+    nav_order:     'Тапсырыс беру',
+    hero_title:    'Модульді асүйлер\nшеберханадан тікелей',
+    hero_sub:      'Өзіңіз жинауға арналған дайын модульдер — қажеттісін таңдаңыз',
+    hero_cta:      'Құнын есептеу',
+    hero_cta2:     'Каталогты қарау',
+    adv_title:     'Неліктен бізді таңдайды',
+    adv1_t:        'Шеберханадан тікелей',
+    adv1_d:        'Делдалсыз — тапсырыс тікелей бізден',
+    adv2_t:        'Дайын модульдер',
+    adv2_d:        'Жеке дайындауды күтудің қажеті жоқ',
+    adv3_t:        'Өзіңіз таңдайсыз',
+    adv3_d:        'Дәл қажет жиынтықты өзіңіз құрастырасыз',
+    adv4_t:        'Жылдам және сенімді',
+    adv4_d:        'Мерзімді менеджерден сұраңыз — бір сағатта жауап береміз',
+    cat_title:     'Каталог',
+    cat_download:  'Каталогты жүктеу (PDF)',
+    cat_from:      'бастап',
+    cat_currency:  '₸',
+    calc_title:    'Құн калькуляторы',
+    calc_tab_sqm:  'Ауданы бойынша (м²)',
+    calc_tab_mod:  'Модульдер бойынша',
+    calc_w:        'Асүй ені (м)',
+    calc_d:        'Тереңдігі (м)',
+    calc_sqm_res:  'Аудан',
+    calc_total:    'Барлығы: бастап',
+    calc_cta:      'WhatsApp арқылы нақты бағасын білу',
+    calc_msg:      'Сәлеметсіз! Асүйдің құнын білгім келеді',
+    book_title:    'Жазылу',
+    book_cons:     'Консультация',
+    book_install:  'Монтаж',
+    book_name:     'Есіміңіз',
+    book_phone:    'Телефон нөмірі',
+    book_submit:   'WhatsApp-қа жіберу',
+    book_msg_cons: 'Консультацияға жазылғым келеді',
+    book_msg_inst: 'Монтажға жазылғым келеді',
+    contact_title: 'Бізбен байланыс',
+    contact_sub:   'Бір сағатта жауап береміз',
+    contact_wa:    'WhatsApp-қа жазу',
+    contact_ig:    'Instagram',
+    footer_copy:   '© 2026 Модульді асүйлер. Барлық құқықтар қорғалған.',
+    months: ['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым',
+             'Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'],
+    days_short: ['Дс','Сс','Ср','Бс','Жм','Сб','Жк'],
+  }
+};
+
+// Add module name keys to both languages
+LANG.ru.mod_base_60 = 'Нижний модуль 60 см';
+LANG.ru.mod_base_80 = 'Нижний модуль 80 см';
+LANG.ru.mod_wall_60 = 'Верхний модуль 60 см';
+LANG.ru.mod_corner  = 'Угловой модуль';
+LANG.ru.mod_drawer  = 'Модуль с ящиками';
+LANG.kz.mod_base_60 = 'Төменгі модуль 60 см';
+LANG.kz.mod_base_80 = 'Төменгі модуль 80 см';
+LANG.kz.mod_wall_60 = 'Жоғарғы модуль 60 см';
+LANG.kz.mod_corner  = 'Бұрыштық модуль';
+LANG.kz.mod_drawer  = 'Жәшікті модуль';
+
+const CATALOG_DATA = {
+  pricePerSqm: { min: 85000, max: 150000 },
+  modules: [
+    { id: 'base_60', icon: '▭', nameKey: 'mod_base_60', price: 45000 },
+    { id: 'base_80', icon: '▭', nameKey: 'mod_base_80', price: 55000 },
+    { id: 'wall_60', icon: '▯', nameKey: 'mod_wall_60', price: 32000 },
+    { id: 'corner',  icon: '◱', nameKey: 'mod_corner',  price: 75000 },
+    { id: 'drawer',  icon: '▤', nameKey: 'mod_drawer',  price: 38000 },
+  ],
+  catalogPdf: 'catalog.pdf',
+  phone:      '+7 705 224 24 22',
+  instagram:  'https://instagram.com/',
+};
+
+function t(key) {
+  return LANG[currentLang][key] || key;
+}
+
+function switchLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  renderAll();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderAll();
 });

@@ -173,7 +173,7 @@ function renderHero() {
   document.getElementById('hero').innerHTML = `
     <div class="hero-inner">
       <div class="hero-content">
-        <h1 class="hero-title">${t('hero_title').replace('\n','<br>')}</h1>
+        <h1 class="hero-title">${t('hero_title').replace(/\n/g,'<br>')}</h1>
         <p class="hero-sub">${t('hero_sub')}</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#calculator">${t('hero_cta')}</a>

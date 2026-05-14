@@ -111,9 +111,7 @@ section { padding: var(--section-py) 0; }
   min-height: 88vh;
   display: flex;
   align-items: center;
-  background:
-    linear-gradient(135deg, rgba(248,246,242,0.96) 0%, rgba(248,246,242,0.80) 60%, rgba(201,169,110,0.15) 100%),
-    url('') center/cover no-repeat;
+  background: linear-gradient(135deg, rgba(248,246,242,0.96) 0%, rgba(248,246,242,0.80) 60%, rgba(201,169,110,0.15) 100%);
   background-color: var(--bg);
   position: relative;
   overflow: hidden;

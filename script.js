@@ -344,6 +344,103 @@ function calcMod() {
   }
 }
 
-function renderBooking() {}
+let bookingState = {
+  type: 'cons',
+  year: new Date().getFullYear(),
+  month: new Date().getMonth(),
+  selected: null,
+};
+
+function renderBooking() {
+  document.getElementById('booking').innerHTML = `
+    <div class="container">
+      <h2 class="section-title">${t('book_title')}</h2>
+      <div class="booking-wrap">
+        <div class="book-type-toggle">
+          <button class="book-type-btn${bookingState.type==='cons'?' active':''}" onclick="setBookType('cons')">${t('book_cons')}</button>
+          <button class="book-type-btn${bookingState.type==='inst'?' active':''}" onclick="setBookType('inst')">${t('book_install')}</button>
+        </div>
+        <div class="calendar-wrap" id="calendar-wrap"></div>
+        <div class="book-form${bookingState.selected?'':' hidden'}" id="book-form">
+          <p class="book-selected-date" id="book-date-label"></p>
+          <input class="calc-input" type="text"  id="book-name"  placeholder="${t('book_name')}"  />
+          <input class="calc-input" type="tel"   id="book-phone" placeholder="${t('book_phone')}" />
+          <button class="btn btn-gold book-submit-btn" onclick="submitBooking()">${t('book_submit')}</button>
+        </div>
+      </div>
+    </div>
+  `;
+  renderCalendar();
+}
+
+function setBookType(type) {
+  bookingState.type = type;
+  bookingState.selected = null;
+  renderBooking();
+}
+
+function renderCalendar() {
+  const { year, month, selected } = bookingState;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const firstDay = new Date(year, month, 1);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  let startDow = (firstDay.getDay() + 6) % 7; // Monday-based: 0=Mon … 6=Sun
+
+  const months = LANG[currentLang].months;
+  const days   = LANG[currentLang].days_short;
+
+  let html = `
+    <div class="cal-header">
+      <button class="cal-nav" onclick="calMove(-1)">‹</button>
+      <span class="cal-month-label">${months[month]} ${year}</span>
+      <button class="cal-nav" onclick="calMove(1)">›</button>
+    </div>
+    <div class="cal-grid">
+      ${days.map(d => `<div class="cal-day-name">${d}</div>`).join('')}
+      ${Array(startDow).fill('<div></div>').join('')}
+  `;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(year, month, d);
+    const isSun = date.getDay() === 0;
+    const isPast = date < today;
+    const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isSelected = selected === dateStr;
+    const disabled = isSun || isPast;
+    html += `<button
+      class="cal-day${isSelected?' selected':''}${disabled?' disabled':''}"
+      ${disabled ? 'disabled' : `onclick="selectDate('${dateStr}')"`}
+    >${d}</button>`;
+  }
+  html += '</div>';
+
+  document.getElementById('calendar-wrap').innerHTML = html;
+
+  if (selected) {
+    document.getElementById('book-form')?.classList.remove('hidden');
+    document.getElementById('book-date-label').textContent = selected;
+  }
+}
+
+function calMove(dir) {
+  bookingState.month += dir;
+  if (bookingState.month > 11) { bookingState.month = 0; bookingState.year++; }
+  if (bookingState.month < 0)  { bookingState.month = 11; bookingState.year--; }
+  renderCalendar();
+}
+
+function selectDate(dateStr) {
+  bookingState.selected = dateStr;
+  renderCalendar();
+}
+
+function submitBooking() {
+  const name  = document.getElementById('book-name')?.value.trim()  || '—';
+  const phone = document.getElementById('book-phone')?.value.trim() || '—';
+  const typeText = bookingState.type === 'cons' ? t('book_msg_cons') : t('book_msg_inst');
+  const msg = encodeURIComponent(`${typeText} ${bookingState.selected}. ${t('book_name')}: ${name}, ${t('book_phone')}: ${phone}`);
+  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+}
+
 function renderContact() {}
 function renderFooter() {}

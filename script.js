@@ -1,6 +1,6 @@
 'use strict';
 
-const WA_NUMBER = '77052242422';
+const WA_NUMBER = '+77052242422';
 let currentLang = 'ru';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function renderAll() {
+  document.documentElement.lang = currentLang;
   renderNavbar();
   renderHero();
   renderAdvantages();

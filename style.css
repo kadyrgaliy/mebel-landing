@@ -1,0 +1,33 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #F8F6F2;
+  --surface:   #FFFFFF;
+  --gold:      #C9A96E;
+  --gold-dark: #A6833F;
+  --text:      #3B2A1A;
+  --text-muted:#7A6652;
+  --border:    #E8E0D5;
+  --radius-card: 12px;
+  --radius-btn:  8px;
+  --shadow: 0 2px 16px rgba(59,42,26,0.08);
+  --font-head: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --max-w: 1140px;
+  --section-py: 80px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section { padding: var(--section-py) 0; }

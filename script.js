@@ -442,5 +442,32 @@ function submitBooking() {
   window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
 }
 
-function renderContact() {}
-function renderFooter() {}
+function renderContact() {
+  document.getElementById('contact').innerHTML = `
+    <div class="container">
+      <h2 class="section-title">${t('contact_title')}</h2>
+      <p class="contact-sub">${t('contact_sub')}</p>
+      <div class="contact-actions">
+        <a class="btn btn-gold contact-btn"
+           href="https://wa.me/${WA_NUMBER}"
+           target="_blank">
+          💬 ${t('contact_wa')}
+        </a>
+        <a class="btn btn-outline contact-btn"
+           href="${CATALOG_DATA.instagram}"
+           target="_blank">
+          📸 ${t('contact_ig')}
+        </a>
+      </div>
+      <p class="contact-phone">${CATALOG_DATA.phone}</p>
+    </div>
+  `;
+}
+function renderFooter() {
+  document.getElementById('footer').innerHTML = `
+    <div class="container footer-inner">
+      <span class="footer-logo">${t('nav_logo')}</span>
+      <span class="footer-copy">${t('footer_copy')}</span>
+    </div>
+  `;
+}

@@ -421,3 +421,27 @@ section { padding: var(--section-py) 0; }
   margin-bottom: 4px;
 }
 .book-submit-btn { width: 100%; padding: 14px; font-size: 1rem; margin-top: 4px; }
+
+/* ── Contact ── */
+.contact { background: var(--surface); text-align: center; }
+.contact-sub { color: var(--text-muted); margin-bottom: 32px; font-size: 1.05rem; }
+.contact-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+.contact-btn { padding: 14px 36px; font-size: 1rem; }
+.contact-phone { font-size: 1.1rem; color: var(--text-muted); font-weight: 500; }
+
+/* ── Footer ── */
+.footer { background: var(--text); padding: 28px 0; }
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-logo {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+.footer-copy { font-size: 0.8rem; color: rgba(248,246,242,0.5); }

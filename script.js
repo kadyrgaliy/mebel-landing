@@ -230,7 +230,107 @@ function renderCatalog() {
     </div>
   `;
 }
-function renderCalculator() {}
+function renderCalculator() {
+  document.getElementById('calculator').innerHTML = `
+    <div class="container">
+      <h2 class="section-title">${t('calc_title')}</h2>
+      <div class="calc-tabs">
+        <button class="calc-tab active" id="tab-sqm" onclick="showCalcTab('sqm')">${t('calc_tab_sqm')}</button>
+        <button class="calc-tab"        id="tab-mod" onclick="showCalcTab('mod')">${t('calc_tab_mod')}</button>
+      </div>
+
+      <!-- Mode A: by m² -->
+      <div class="calc-panel" id="panel-sqm">
+        <div class="calc-inputs">
+          <label class="calc-label">
+            ${t('calc_w')}
+            <input class="calc-input" type="number" id="calc-w" min="1" max="20" step="0.1" value="3" oninput="calcSqm()" />
+          </label>
+          <span class="calc-x">×</span>
+          <label class="calc-label">
+            ${t('calc_d')}
+            <input class="calc-input" type="number" id="calc-d" min="0.5" max="5" step="0.1" value="2.5" oninput="calcSqm()" />
+          </label>
+        </div>
+        <p class="calc-sqm-result" id="sqm-area"></p>
+        <p class="calc-total" id="sqm-total"></p>
+        <a class="btn btn-gold calc-wa-btn" id="calc-wa-sqm" href="#" target="_blank">${t('calc_cta')}</a>
+      </div>
+
+      <!-- Mode B: by modules -->
+      <div class="calc-panel hidden" id="panel-mod">
+        <div class="mod-list" id="mod-list"></div>
+        <p class="calc-total" id="mod-total"></p>
+        <a class="btn btn-gold calc-wa-btn" id="calc-wa-mod" href="#" target="_blank">${t('calc_cta')}</a>
+      </div>
+    </div>
+  `;
+  renderModList();
+  calcSqm();
+}
+
+function showCalcTab(tab) {
+  document.getElementById('panel-sqm').classList.toggle('hidden', tab !== 'sqm');
+  document.getElementById('panel-mod').classList.toggle('hidden', tab !== 'mod');
+  document.getElementById('tab-sqm').classList.toggle('active', tab === 'sqm');
+  document.getElementById('tab-mod').classList.toggle('active', tab === 'mod');
+}
+
+function calcSqm() {
+  const w = parseFloat(document.getElementById('calc-w')?.value) || 0;
+  const d = parseFloat(document.getElementById('calc-d')?.value) || 0;
+  const sqm = +(w * d).toFixed(2);
+  const min = Math.round(sqm * CATALOG_DATA.pricePerSqm.min);
+  const max = Math.round(sqm * CATALOG_DATA.pricePerSqm.max);
+  const areaEl = document.getElementById('sqm-area');
+  const totalEl = document.getElementById('sqm-total');
+  const waBtn   = document.getElementById('calc-wa-sqm');
+  if (!areaEl) return;
+  areaEl.textContent = `${t('calc_sqm_res')}: ${sqm} м²`;
+  totalEl.textContent = `${t('calc_total')} ${min.toLocaleString()} – ${max.toLocaleString()} ${t('cat_currency')}`;
+  const msg = encodeURIComponent(`${t('calc_msg')} ~${sqm} м², примерная сумма: ${min.toLocaleString()} – ${max.toLocaleString()} ₸`);
+  waBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+}
+
+function renderModList() {
+  const list = document.getElementById('mod-list');
+  if (!list) return;
+  list.innerHTML = CATALOG_DATA.modules.map(m => `
+    <div class="mod-row">
+      <span class="mod-row-icon">${m.icon}</span>
+      <span class="mod-row-name">${t(m.nameKey)}</span>
+      <span class="mod-row-price">${m.price.toLocaleString()} ${t('cat_currency')}</span>
+      <div class="mod-counter">
+        <button onclick="changeQty('${m.id}',-1)">−</button>
+        <span id="qty-${m.id}">0</span>
+        <button onclick="changeQty('${m.id}',1)">+</button>
+      </div>
+    </div>
+  `).join('');
+  calcMod();
+}
+
+const modQty = {};
+function changeQty(id, delta) {
+  modQty[id] = Math.max(0, (modQty[id] || 0) + delta);
+  document.getElementById(`qty-${id}`).textContent = modQty[id];
+  calcMod();
+}
+
+function calcMod() {
+  const total = CATALOG_DATA.modules.reduce((sum, m) => sum + (modQty[m.id] || 0) * m.price, 0);
+  const totalEl = document.getElementById('mod-total');
+  const waBtn   = document.getElementById('calc-wa-mod');
+  if (!totalEl) return;
+  totalEl.textContent = `${t('calc_total')} ${total.toLocaleString()} ${t('cat_currency')}`;
+  const lines = CATALOG_DATA.modules
+    .filter(m => (modQty[m.id] || 0) > 0)
+    .map(m => `${t(m.nameKey)} x${modQty[m.id]}`)
+    .join(', ');
+  const msg = encodeURIComponent(`${t('calc_msg')}: ${lines || '...'}, итого: ${total.toLocaleString()} ₸`);
+  waBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+}
+
 function renderBooking() {}
 function renderContact() {}
 function renderFooter() {}

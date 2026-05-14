@@ -169,8 +169,43 @@ function renderNavbar() {
     </div>
   `;
 }
-function renderHero() {}
-function renderAdvantages() {}
+function renderHero() {
+  document.getElementById('hero').innerHTML = `
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1 class="hero-title">${t('hero_title').replace('\n','<br>')}</h1>
+        <p class="hero-sub">${t('hero_sub')}</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#calculator">${t('hero_cta')}</a>
+          <a class="btn btn-outline" href="#catalog">${t('hero_cta2')}</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function renderAdvantages() {
+  const icons = ['🏭', '📦', '✅', '⚡'];
+  const cards = [
+    [t('adv1_t'), t('adv1_d')],
+    [t('adv2_t'), t('adv2_d')],
+    [t('adv3_t'), t('adv3_d')],
+    [t('adv4_t'), t('adv4_d')],
+  ];
+  document.getElementById('advantages').innerHTML = `
+    <div class="container">
+      <h2 class="section-title">${t('adv_title')}</h2>
+      <div class="adv-grid">
+        ${cards.map((c, i) => `
+          <div class="adv-card">
+            <div class="adv-icon">${icons[i]}</div>
+            <h3 class="adv-card-title">${c[0]}</h3>
+            <p class="adv-card-desc">${c[1]}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
 function renderCatalog() {}
 function renderCalculator() {}
 function renderBooking() {}

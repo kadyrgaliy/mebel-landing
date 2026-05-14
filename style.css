@@ -475,3 +475,7 @@ section { padding: var(--section-py) 0; }
   .hero-title { font-size: 2rem; }
   .mod-row { flex-wrap: wrap; }
 }
+
+/* ── Smooth scroll + anchor offset ── */
+html { scroll-behavior: smooth; }
+section[id], footer[id] { scroll-margin-top: 72px; }

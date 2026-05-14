@@ -78,7 +78,7 @@ section { padding: var(--section-py) 0; }
 }
 .lang-btn.active { color: var(--gold-dark); font-weight: 600; }
 .lang-btn:hover  { color: var(--text); }
-.lang-sep        { color: var(--border); }
+.lang-sep        { color: var(--text-muted); }
 
 /* ── Shared Buttons ── */
 .btn {

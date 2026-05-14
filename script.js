@@ -1,7 +1,7 @@
 'use strict';
 
 const WA_NUMBER = '+77052242422';
-let currentLang = 'ru';
+let currentLang = localStorage.getItem('lang') || 'ru';
 
 const LANG = {
   ru: {
@@ -120,17 +120,18 @@ const CATALOG_DATA = {
     { id: 'drawer',  icon: '▤', nameKey: 'mod_drawer',  price: 38000 },
   ],
   catalogPdf: 'catalog.pdf',
-  phone:      '+7 705 224 24 22',
+  phone:      WA_NUMBER.replace(/(\+7)(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4 $5'),
   instagram:  'https://instagram.com/',
 };
 
 function t(key) {
-  return LANG[currentLang][key] || key;
+  return LANG[currentLang][key] ?? key;
 }
 
 function switchLang(lang) {
+  if (!LANG[lang]) return;
   currentLang = lang;
-  document.documentElement.lang = lang;
+  localStorage.setItem('lang', lang);
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });

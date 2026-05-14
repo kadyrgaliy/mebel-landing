@@ -154,7 +154,21 @@ function renderAll() {
   renderFooter();
 }
 
-function renderNavbar() {}
+function renderNavbar() {
+  document.getElementById('navbar').innerHTML = `
+    <div class="container nav-inner">
+      <a class="nav-logo" href="#">${t('nav_logo')}</a>
+      <div class="nav-right">
+        <div class="lang-switch">
+          <button class="lang-btn${currentLang==='ru'?' active':''}" data-lang="ru" onclick="switchLang('ru')">RU</button>
+          <span class="lang-sep">|</span>
+          <button class="lang-btn${currentLang==='kz'?' active':''}" data-lang="kz" onclick="switchLang('kz')">KZ</button>
+        </div>
+        <a class="btn btn-gold" href="#booking">${t('nav_order')}</a>
+      </div>
+    </div>
+  `;
+}
 function renderHero() {}
 function renderAdvantages() {}
 function renderCatalog() {}

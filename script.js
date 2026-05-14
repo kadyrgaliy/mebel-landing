@@ -1,6 +1,6 @@
 'use strict';
 
-const WA_NUMBER = '+77052242422';
+const WA_NUMBER = '77052242422';
 let currentLang = localStorage.getItem('lang') || 'ru';
 
 const LANG = {
@@ -124,7 +124,7 @@ const CATALOG_DATA = {
     { id: 'drawer',  icon: '▤', nameKey: 'mod_drawer',  price: 38000 },
   ],
   catalogPdf: 'catalog.pdf',
-  phone:      WA_NUMBER.replace(/(\+7)(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4 $5'),
+  phone:      `+${WA_NUMBER}`.replace(/(\+7)(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4 $5'),
   instagram:  'https://instagram.com/',
 };
 
@@ -148,6 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function renderAll() {
   document.documentElement.lang = currentLang;
+  document.title = t('nav_logo');
   renderNavbar();
   renderHero();
   renderAdvantages();
@@ -292,8 +293,16 @@ function calcSqm() {
   if (!areaEl) return;
   areaEl.textContent = `${t('calc_sqm_res')}: ${sqm} м²`;
   totalEl.textContent = `${t('calc_total')} ${min.toLocaleString()} – ${max.toLocaleString()} ${t('cat_currency')}`;
-  const msg = encodeURIComponent(`${t('calc_msg')} ~${sqm} м², ${t('calc_approx')}: ${min.toLocaleString()} – ${max.toLocaleString()} ${t('cat_currency')}`);
-  waBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+  if (sqm === 0) {
+    waBtn.href = '#';
+    waBtn.style.opacity = '0.5';
+    waBtn.style.pointerEvents = 'none';
+  } else {
+    waBtn.style.opacity = '';
+    waBtn.style.pointerEvents = '';
+    const msg = encodeURIComponent(`${t('calc_msg')} ~${sqm} м², ${t('calc_approx')}: ${min.toLocaleString()} – ${max.toLocaleString()} ${t('cat_currency')}`);
+    waBtn.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+  }
 }
 
 function renderModList() {
@@ -418,11 +427,21 @@ function renderCalendar() {
 
   if (selected) {
     document.getElementById('book-form')?.classList.remove('hidden');
-    document.getElementById('book-date-label').textContent = selected;
+    const [sy, sm, sd] = selected.split('-');
+    document.getElementById('book-date-label').textContent =
+      `${+sd} ${LANG[currentLang].months[+sm - 1]} ${sy}`;
   }
 }
 
 function calMove(dir) {
+  const now = new Date();
+  const newMonth = bookingState.month + dir;
+  const newYear  = bookingState.year;
+  if (dir < 0) {
+    const target = new Date(newYear, newMonth, 1);
+    const curStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    if (target < curStart) return;
+  }
   bookingState.month += dir;
   if (bookingState.month > 11) { bookingState.month = 0; bookingState.year++; }
   if (bookingState.month < 0)  { bookingState.month = 11; bookingState.year--; }

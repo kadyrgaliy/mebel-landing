@@ -220,9 +220,9 @@ section { padding: var(--section-py) 0; }
   align-items: center;
   gap: 14px;
   text-align: center;
-  transition: box-shadow 0.2s;
+  transition: box-shadow 0.2s, transform 0.2s;
 }
-.cat-card:hover { box-shadow: var(--shadow); }
+.cat-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
 .cat-icon { font-size: 2.4rem; color: var(--gold); }
 .cat-name { font-family: var(--font-head); font-size: 1rem; font-weight: 600; color: var(--text); }
 .cat-price { font-size: 0.95rem; color: var(--gold-dark); font-weight: 500; }
